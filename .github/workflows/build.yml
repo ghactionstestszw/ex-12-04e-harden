@@ -16,7 +16,9 @@ jobs:
         with:
           egress-policy: block
           allowed-endpoints: >
-            example.org:443
+            github.com:443
+            api.github.com:443
+            example.com:443
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
