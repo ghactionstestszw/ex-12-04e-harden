@@ -5,14 +5,22 @@ on:
     branches: [main]
   pull_request:
 
-permissions: write-all
+permissions:
+  contents: read
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
+      - uses: step-security/harden-runner@v2
+        with:
+          egress-policy: audit
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - name: Show branch
-        run: echo "Building ${{ github.head_ref }}"
+        env:
+          BRANCH: ${{ github.head_ref }}
+        run: echo "Building $BRANCH"
       - name: Fetch a tool
         run: curl -fsSL https://example.com -o /dev/null && echo "download ok"
